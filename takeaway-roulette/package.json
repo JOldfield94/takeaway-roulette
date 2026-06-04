@@ -1,0 +1,15 @@
+{
+  "name": "takeaway-roulette",
+  "version": "1.0.0",
+  "description": "Random takeaway picker powered by Just Eat live data",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "cors": "^2.8.5"
+  }
+}
