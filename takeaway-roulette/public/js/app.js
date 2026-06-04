@@ -72,6 +72,11 @@ function goToStep(id) {
   if (el) el.classList.add('active');
 }
 
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
 function setError(id, msg) {
   const el = document.getElementById(id);
   if (el) el.textContent = msg || '';
@@ -99,7 +104,7 @@ function submitPostcode() {
 /* ── Step 2: Fetch from our proxy backend ── */
 async function fetchRestaurants() {
   const pc = state.postcode.replace(/\s/g, '');
-  document.getElementById('loading-pc').textContent = state.postcode;
+  setText('loading-pc', state.postcode);
   goToStep('step-loading');
 
   try {
@@ -124,10 +129,10 @@ async function fetchRestaurants() {
     state.lastPick = null;
 
     // Update cuisine step UI
-    document.getElementById('cuisine-pc').textContent = state.postcode;
-    document.getElementById('rest-count-text').textContent =
-      `${restaurants.length} restaurant${restaurants.length !== 1 ? 's' : ''}`;
-    document.getElementById('result-pc').textContent = state.postcode;
+    setText('cuisine-pc', state.postcode);
+    setText('rest-count-text',
+      `${restaurants.length} restaurant${restaurants.length !== 1 ? 's' : ''}`);
+
 
     renderCuisineGrid();
     goToStep('step-cuisine');
@@ -204,22 +209,22 @@ function spinRestaurant() {
 
   // Show spin animation
   const icon = CUISINE_ICONS[state.selectedCuisine] || '🍽️';
-  document.getElementById('spin-emoji').textContent = icon;
-  document.getElementById('spinning-count').textContent =
-    `${pool.length} ${state.selectedCuisine === 'lucky' ? 'restaurants' : state.selectedCuisine + ' restaurants'}`;
+  setText('spin-emoji', icon);
+  setText('spinning-count',
+    `${pool.length} ${state.selectedCuisine === 'lucky' ? 'restaurants' : state.selectedCuisine + ' restaurants'}`);
   goToStep('step-spinning');
 
   // Animate emoji cycling
   const emojis = Object.values(CUISINE_ICONS).filter(e => e !== '🎲');
   let i = 0;
   const ticker = setInterval(() => {
-    document.getElementById('spin-emoji').textContent = emojis[i % emojis.length];
+    setText('spin-emoji', emojis[i % emojis.length]);
     i++;
   }, 80);
 
   setTimeout(() => {
     clearInterval(ticker);
-    document.getElementById('spin-emoji').textContent = icon;
+    setText('spin-emoji', icon);
 
     // Prefer open restaurants; avoid repeating last pick
     const openPool    = pool.filter(r => r.IsOpenNow);
